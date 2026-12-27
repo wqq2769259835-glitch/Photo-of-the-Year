@@ -1,0 +1,29 @@
+{
+  "name": "photo-of-the-year",
+  "private": true,
+  "version": "1.3.0",
+  "dependencies": {
+    "exifr": "7.1.3",
+    "heic-to": "1.2.1",
+    "lucide-preact": "0.468.0",
+    "onnxruntime-web": "1.22.0",
+    "preact": "10.27.2"
+  },
+  "description": "年度影像 · 本机筛片、配色与年度拼图",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "npm run build:web && node scripts/serve.cjs",
+    "build": "node scripts/build.cjs --offline",
+    "build:web": "node scripts/build.cjs",
+    "build:win": "npm run build:web && powershell.exe -NoProfile -File win/build.ps1",
+    "preview": "node scripts/serve.cjs",
+    "test:unit": "node tests/metadata.test.mjs && node tests/layout.test.mjs && node --test tests/preview.test.mjs",
+    "test": "npm run test:unit && npm run build && node tests/release.cjs && node --test tests/server.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "jpeg-js": "0.4.4"
+  }
+}
